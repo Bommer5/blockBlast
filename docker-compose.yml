@@ -1,0 +1,21 @@
+services:
+  web:
+    image: nginx:alpine
+    ports:
+      - "8443:8443"
+    volumes:
+      - ./frontend:/usr/share/nginx/html:ro
+      - ./nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
+      - /etc/letsencrypt:/etc/letsencrypt:ro
+    depends_on:
+      - api
+    restart: unless-stopped
+
+  api:
+    build: ./backend
+    volumes:
+      - scores-data:/app/data
+    restart: unless-stopped
+
+volumes:
+  scores-data:
